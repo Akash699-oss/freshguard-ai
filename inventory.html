@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pantry Inventory — FreshGuard AI</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Brand SVG Gradient Definition -->
+  <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+    <linearGradient id="brand-gradient" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </svg>
+
+  <!-- Sticky Glass Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <svg width="32" height="32" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+      <span>FreshGuard AI</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="inventory.html" class="active">Inventory</a></li>
+      <li><a href="recipes.html">Recipes</a></li>
+      <li><a href="alerts.html">Storage Tips</a></li>
+      <li><a href="scan.html" class="nav-scan-btn btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+        Scan Produce
+      </a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+      <div>
+        <h1 style="font-size: 2.25rem; font-weight: 700; margin-bottom: 0.25rem;">My Pantry Inventory</h1>
+        <p style="color: var(--text-secondary);">Manage, track, and edit your household food stocks.</p>
+      </div>
+      <button class="btn btn-primary" id="btn-add-manual">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        Add Item Manually
+      </button>
+    </header>
+
+    <!-- Search and Filter Bar -->
+    <section class="glass-panel filter-bar">
+      <!-- Search Input -->
+      <div class="filter-search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="search-input" class="form-control" placeholder="Search groceries by name...">
+      </div>
+
+      <!-- Option Selectors -->
+      <div class="filter-options">
+        <div class="form-group" style="flex-direction:row; align-items:center; gap:0.5rem;">
+          <label for="filter-category" style="font-size: 0.8rem; font-weight: 700; white-space:nowrap;">Category:</label>
+          <select id="filter-category" class="form-control btn-sm" style="padding:0.4rem 0.8rem;">
+            <option value="All">All Categories</option>
+            <option value="Dairy">Dairy</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Fruits">Fruits</option>
+            <option value="Bakery">Bakery</option>
+            <option value="Meat">Meat</option>
+            <option value="Others">Others</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="flex-direction:row; align-items:center; gap:0.5rem;">
+          <label for="filter-status" style="font-size: 0.8rem; font-weight: 700; white-space:nowrap;">Status:</label>
+          <select id="filter-status" class="form-control btn-sm" style="padding:0.4rem 0.8rem;">
+            <option value="Active">Active</option>
+            <option value="Consumed">Consumed</option>
+            <option value="Disposed">Discarded</option>
+            <option value="All">All States</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="flex-direction:row; align-items:center; gap:0.5rem;">
+          <label for="sort-select" style="font-size: 0.8rem; font-weight: 700; white-space:nowrap;">Sort By:</label>
+          <select id="sort-select" class="form-control btn-sm" style="padding:0.4rem 0.8rem;">
+            <option value="expiry-asc">Expiry Date (Closest)</option>
+            <option value="freshness-desc">Freshness (High to Low)</option>
+            <option value="purchase-desc">Purchase Date (Newest)</option>
+            <option value="name-asc">Alphabetical (A-Z)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid Container for Grocery Cards -->
+    <section class="inventory-grid" id="inventory-list-container">
+      <!-- Populated dynamically via inventory.js -->
+    </section>
+  </div>
+
+  <!-- Add/Edit Modal (Glass Overlay) -->
+  <div class="modal-backdrop" id="edit-modal">
+    <div class="glass-panel modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title" style="font-size: 1.35rem; font-weight: 700;">Add Grocery Item</h3>
+        <button class="modal-close-btn" id="btn-modal-close">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <form id="modal-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
+        <input type="hidden" id="edit-item-id">
+        
+        <div class="modal-form-grid">
+          <div class="form-group">
+            <label for="edit-name">Item Name</label>
+            <input type="text" id="edit-name" class="form-control" placeholder="e.g. Fresh Milk" required>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-category">Category</label>
+            <select id="edit-category" class="form-control" required>
+              <option value="Dairy">Dairy</option>
+              <option value="Vegetables">Vegetables</option>
+              <option value="Fruits">Fruits</option>
+              <option value="Bakery">Bakery</option>
+              <option value="Meat">Meat</option>
+              <option value="Others">Others</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-quantity">Quantity</label>
+            <input type="text" id="edit-quantity" class="form-control" placeholder="e.g. 1 Litre, 5 pcs" required>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-price">Price Paid (₹)</label>
+            <input type="number" id="edit-price" class="form-control" min="0" placeholder="e.g. 60" required>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-weight">Weight (kg) [Manual Input]</label>
+            <input type="number" id="edit-weight" class="form-control" step="0.01" min="0.01" placeholder="e.g. 0.4" required>
+          </div>
+
+          <div class="form-group">
+            <label for="edit-purchase-date">Purchase Date</label>
+            <input type="date" id="edit-purchase-date" class="form-control" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="position: relative;">
+          <label for="edit-expiry-date" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <span>Estimated Expiry (AI-calculated)</span>
+              <span id="modal-expiry-source-badge"></span>
+              <span class="tooltip-trigger" title="Estimated based on average shelf life for food category items.">ℹ️</span>
+            </div>
+            <button type="button" id="btn-override-expiry" style="background: none; border: none; color: var(--info); cursor: pointer; display: inline-flex; align-items: center; padding: 0; margin: 0;" title="Override Expiry Date">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+            </button>
+          </label>
+          <input type="date" id="edit-expiry-date" class="form-control" readonly required style="background: rgba(255, 255, 255, 0.03); cursor: not-allowed; border-color: rgba(255, 255, 255, 0.08); color: var(--text-secondary);">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="margin-top: 1rem;" id="btn-modal-save">
+          Save Item
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 FreshGuard AI. Empowering households to achieve zero waste.</p>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/inventory.js"></script>
+</body>
+</html>

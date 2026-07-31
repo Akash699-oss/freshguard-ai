@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshGuard AI — Smart Kitchen Companion</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Brand SVG Gradient Definition (used globally for consistent coloring) -->
+  <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+    <linearGradient id="brand-gradient" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </svg>
+
+  <!-- Sticky Glass Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <svg width="32" height="32" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+      </svg>
+      <span>FreshGuard AI</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="inventory.html">Inventory</a></li>
+      <li><a href="recipes.html">Recipes</a></li>
+      <li><a href="alerts.html">Storage Tips</a></li>
+      <li><a href="scan.html" class="nav-scan-btn btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+        Scan Produce
+      </a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <header class="hero-section">
+      <div>
+        <h1 class="hero-title">Stop Wasting Food.<br><span>Start Saving Smart.</span></h1>
+        <p class="hero-desc">
+          FreshGuard AI is your smart kitchen companion that tracks grocery expiration dates, monitors product freshness using ambient weather parameters, and recommends quick delicious recipes to save your wallet and the planet.
+        </p>
+        <div class="hero-buttons">
+          <a href="scan.html" class="btn btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+            Scan Groceries
+          </a>
+          <a href="inventory.html" class="btn btn-secondary">Manage Inventory</a>
+        </div>
+      </div>
+
+      <!-- Quick Interactive Expiry Widget Hero Graphic -->
+      <div class="glass-panel hero-image" style="display: flex; flex-direction: column; gap: 1rem; border-color: rgba(16, 185, 129, 0.2);">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h4 style="font-size: 0.85rem; color: var(--primary); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">FreshGuard Alert</h4>
+          <span style="font-size: 0.75rem; color: var(--danger); background: var(--danger-glow); padding: 2px 8px; border-radius: 99px; font-weight: 700;">EXPIRING SOON</span>
+        </div>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <div style="width: 50px; height: 50px; background: rgba(255,255,255,0.03); border-radius: var(--radius-sm); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">🥬</div>
+          <div>
+            <h3 style="font-size: 1.15rem; font-weight: 600;">Organic Spinach</h3>
+            <p style="font-size: 0.8rem; color: var(--text-secondary);">Wilts in <span style="color: var(--danger); font-weight: 700;">1 Day</span> (Freshness 33%)</p>
+          </div>
+        </div>
+        <div style="background: rgba(255,255,255,0.03); border-radius: var(--radius-sm); padding: 0.75rem; border: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-secondary);">
+          💡 <strong>Tip:</strong> Keep spinach in an airtight box lined with a paper towel to extend freshness by 2 days.
+        </div>
+        <a href="recipes.html" class="btn btn-outline btn-sm" style="margin-top: 0.5rem; text-align: center; display: block;">
+          Generate Recipe For This Item
+        </a>
+      </div>
+    </header>
+
+    <!-- Quick Metrics Counter -->
+    <section class="glass-panel stats-strip">
+      <div class="stat-item">
+        <span class="stat-val primary" id="stat-active">0</span>
+        <span class="stat-lbl">Items Monitored</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val secondary" id="stat-saved">₹0</span>
+        <span class="stat-lbl">Financial Savings</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val info" id="stat-co2">0 kg</span>
+        <span class="stat-lbl">CO₂ Carbon Offset</span>
+      </div>
+    </section>
+
+    <!-- Website Features Overview -->
+    <h2 style="font-size: 2rem; margin-top: 4rem; text-align: center;">Smart Features Inside</h2>
+    <div class="features-grid">
+      <div class="glass-panel feature-card">
+        <div class="feature-icon-wrapper">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+        </div>
+        <h3>Computer Vision Camera Scan</h3>
+        <p>Take a snap of fresh fruits and vegetables. The website automatically detects types and estimates ripeness from color gradients.</p>
+      </div>
+
+      <div class="glass-panel feature-card">
+        <div class="feature-icon-wrapper">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+        </div>
+        <h3>Receipt Auto-Parsing (OCR)</h3>
+        <p>Upload a receipt picture from local supermarkets like Blinkit or BigBasket, and watch them populate instantly into your pantry inventory.</p>
+      </div>
+
+      <div class="glass-panel feature-card">
+        <div class="feature-icon-wrapper">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        </div>
+        <h3>Dynamic Spoilage Prediction</h3>
+        <p>Calculates expiration curves taking local ambient temperature and humidity into account to provide realistic shelf lives.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2026 FreshGuard AI. Empowering households to achieve zero waste.</p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem;">Designed for the GDG Smart Kitchen Web Hackathon.</p>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script>
+    // Update Landing page numbers with metrics
+    function updateLandingStats() {
+      const stats = getMetrics();
+      document.getElementById('stat-active').textContent = stats.activeCount;
+      document.getElementById('stat-saved').textContent = `₹${stats.moneySaved}`;
+      document.getElementById('stat-co2').textContent = `${stats.carbonOffset} kg`;
+    }
+
+    document.addEventListener('DOMContentLoaded', updateLandingStats);
+    window.addEventListener('storageUpdated', updateLandingStats);
+  </script>
+</body>
+</html>
